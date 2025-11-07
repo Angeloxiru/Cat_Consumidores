@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chocolateria Artesanal</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <!-- CABEÇALHO DA LOJA -->
+    <header class="cabecalho">
+        <div class="container">
+            <h1>🍫 Chocolateria Artesanal</h1>
+            <p class="slogan">Chocolate de qualidade, feito com amor</p>
+        </div>
+    </header>
+
+    <!-- ÁREA PRINCIPAL DA LOJA -->
+    <main class="container">
+        <!-- LISTA DE FAMÍLIAS DE PRODUTOS -->
+        <div id="lista-familias" class="familias-container">
+            <h2>Nossos Produtos</h2>
+            <div class="familias-lista">
+                <!-- As famílias aparecerão aqui automaticamente -->
+            </div>
+        </div>
+
+        <!-- LISTA DE PRODUTOS (aparece quando clicar em uma família) -->
+        <div id="lista-produtos" class="produtos-container escondido">
+            <button class="botao-voltar" onclick="voltarParaFamilias()">← Voltar</button>
+            <h2 id="titulo-familia"></h2>
+            <div class="produtos-lista">
+                <!-- Os produtos aparecerão aqui automaticamente -->
+            </div>
+        </div>
+
+        <!-- CARRINHO DE COMPRAS (fixo no rodapé) -->
+        <div id="carrinho-fixo" class="carrinho-fixo escondido">
+            <div class="carrinho-info">
+                <span id="total-itens">0 itens</span>
+                <span id="valor-total">R$ 0,00</span>
+            </div>
+            <button class="botao-fechar-pedido" onclick="mostrarResumoPedido()">
+                Fechar Pedido
+            </button>
+        </div>
+    </main>
+
+    <!-- MODAL: RESUMO DO PEDIDO -->
+    <div id="modal-resumo" class="modal escondido">
+        <div class="modal-conteudo">
+            <h2>Resumo do Pedido</h2>
+            <div id="itens-resumo" class="itens-resumo">
+                <!-- Itens do pedido aparecerão aqui -->
+            </div>
+            <div class="total-resumo">
+                <strong>Total:</strong>
+                <strong id="total-resumo-valor">R$ 0,00</strong>
+            </div>
+            <div class="botoes-resumo">
+                <button class="botao-cancelar" onclick="fecharModal()">Cancelar</button>
+                <button class="botao-confirmar" onclick="mostrarDadosEntrega()">Confirmar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: DADOS DE ENTREGA -->
+    <div id="modal-entrega" class="modal escondido">
+        <div class="modal-conteudo">
+            <h2>Dados para Entrega</h2>
+            
+            <!-- ESCOLHA: RETIRAR OU ENTREGAR -->
+            <div class="opcoes-entrega">
+                <label class="opcao-entrega">
+                    <input type="radio" name="tipo-entrega" value="retirar" checked onchange="alterarTipoEntrega()">
+                    <span>🏪 Retirar na Loja</span>
+                </label>
+                <label class="opcao-entrega">
+                    <input type="radio" name="tipo-entrega" value="entregar" onchange="alterarTipoEntrega()">
+                    <span>🏍️ Entrega por Motoboy</span>
+                </label>
+            </div>
+
+            <!-- FORMULÁRIO DE DADOS DO CLIENTE -->
+            <div class="formulario-entrega">
+                <div class="campo-form">
+                    <label>Nome Completo *</label>
+                    <input type="text" id="nome-cliente" required placeholder="Seu nome">
+                </div>
+
+                <div class="campo-form">
+                    <label>Telefone *</label>
+                    <input type="tel" id="telefone-cliente" required placeholder="(51) 99999-9999">
+                </div>
+
+                <!-- CAMPOS DE ENDEREÇO (aparecem apenas se escolher entrega) -->
+                <div id="campos-endereco" class="escondido">
+                    <div class="campo-form">
+                        <label>Endereço *</label>
+                        <input type="text" id="endereco-cliente" placeholder="Rua, número">
+                    </div>
+
+                    <div class="campo-form">
+                        <label>Bairro *</label>
+                        <input type="text" id="bairro-cliente" placeholder="Bairro">
+                    </div>
+
+                    <div class="campo-form">
+                        <label>Complemento</label>
+                        <input type="text" id="complemento-cliente" placeholder="Apartamento, bloco, etc">
+                    </div>
+
+                    <div class="campo-form">
+                        <label>Ponto de Referência</label>
+                        <input type="text" id="referencia-cliente" placeholder="Próximo a...">
+                    </div>
+                </div>
+
+                <div class="campo-form">
+                    <label>Observações</label>
+                    <textarea id="observacoes-cliente" rows="3" placeholder="Alguma observação sobre o pedido?"></textarea>
+                </div>
+            </div>
+
+            <div class="botoes-resumo">
+                <button class="botao-cancelar" onclick="voltarParaResumo()">Voltar</button>
+                <button class="botao-confirmar" onclick="enviarPedidoWhatsApp()">Enviar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ARQUIVO JAVASCRIPT -->
+    <script src="script.js"></script>
+</body>
+</html>
