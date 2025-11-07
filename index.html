@@ -3,15 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chocolateria Artesanal</title>
+
+    <!-- SEO Meta Tags -->
+    <title>Chocolateria Artesanal | Chocolates Premium e Trufas Artesanais</title>
+    <meta name="description" content="Chocolates artesanais premium, trufas belgas, bombons e barras de chocolate. Delivery rápido e produtos de alta qualidade feitos com amor.">
+    <meta name="keywords" content="chocolate artesanal, trufas, bombons, chocolate belga, delivery chocolate, chocolateria">
+    <meta name="author" content="Chocolateria Artesanal">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Chocolateria Artesanal | Chocolates Premium">
+    <meta property="og:description" content="Chocolates artesanais de alta qualidade, feitos com amor. Delivery rápido!">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/1B3A52/D4AF37?text=Chocolateria+Artesanal">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Chocolateria Artesanal | Chocolates Premium">
+    <meta property="twitter:description" content="Chocolates artesanais de alta qualidade, feitos com amor.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍫</text></svg>">
+
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="estilos.css">
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://wa.me">
 </head>
 <body>
     <!-- CABEÇALHO DA LOJA -->
-    <header class="cabecalho">
+    <header class="cabecalho" role="banner">
         <div class="container">
             <h1>🍫 Chocolateria Artesanal</h1>
             <p class="slogan">Chocolate de qualidade, feito com amor</p>
+
+            <!-- Barra de Busca -->
+            <div class="busca-container">
+                <input
+                    type="search"
+                    id="busca-produtos"
+                    class="busca-input"
+                    placeholder="Buscar produtos..."
+                    aria-label="Buscar produtos"
+                    autocomplete="off">
+                <button class="busca-botao" onclick="buscarProdutos()" aria-label="Buscar">
+                    🔍
+                </button>
+            </div>
         </div>
     </header>
 
@@ -35,39 +74,57 @@
         </div>
 
         <!-- CARRINHO DE COMPRAS (fixo no rodapé) -->
-        <div id="carrinho-fixo" class="carrinho-fixo escondido">
+        <div id="carrinho-fixo" class="carrinho-fixo escondido" role="complementary" aria-label="Carrinho de compras">
             <div class="carrinho-info">
                 <span id="total-itens">0 itens</span>
                 <span id="valor-total">R$ 0,00</span>
             </div>
-            <button class="botao-fechar-pedido" onclick="mostrarResumoPedido()">
-                Fechar Pedido
+            <button class="botao-fechar-pedido" onclick="mostrarResumoPedido()" aria-label="Visualizar carrinho e fechar pedido">
+                🛒 Fechar Pedido
+                <span id="carrinho-badge" class="carrinho-badge escondido">0</span>
             </button>
         </div>
     </main>
 
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- BOTÃO SCROLL TO TOP -->
+    <button id="scroll-top" class="scroll-top escondido" onclick="scrollToTop()" aria-label="Voltar ao topo">
+        ↑
+    </button>
+
     <!-- MODAL: RESUMO DO PEDIDO -->
-    <div id="modal-resumo" class="modal escondido">
+    <div id="modal-resumo" class="modal escondido" role="dialog" aria-labelledby="titulo-resumo" aria-modal="true">
         <div class="modal-conteudo">
-            <h2>Resumo do Pedido</h2>
+            <button class="modal-fechar" onclick="fecharModal()" aria-label="Fechar modal">✕</button>
+            <h2 id="titulo-resumo">🛒 Resumo do Pedido</h2>
+
             <div id="itens-resumo" class="itens-resumo">
                 <!-- Itens do pedido aparecerão aqui -->
             </div>
+
             <div class="total-resumo">
                 <strong>Total:</strong>
                 <strong id="total-resumo-valor">R$ 0,00</strong>
             </div>
+
             <div class="botoes-resumo">
-                <button class="botao-cancelar" onclick="fecharModal()">Cancelar</button>
-                <button class="botao-confirmar" onclick="mostrarDadosEntrega()">Confirmar Pedido</button>
+                <button class="botao-cancelar" onclick="fecharModal()" aria-label="Cancelar pedido">
+                    Cancelar
+                </button>
+                <button class="botao-confirmar" onclick="mostrarDadosEntrega()" aria-label="Confirmar e continuar">
+                    Confirmar Pedido →
+                </button>
             </div>
         </div>
     </div>
 
     <!-- MODAL: DADOS DE ENTREGA -->
-    <div id="modal-entrega" class="modal escondido">
+    <div id="modal-entrega" class="modal escondido" role="dialog" aria-labelledby="titulo-entrega" aria-modal="true">
         <div class="modal-conteudo">
-            <h2>Dados para Entrega</h2>
+            <button class="modal-fechar" onclick="fecharModal()" aria-label="Fechar modal">✕</button>
+            <h2 id="titulo-entrega">📦 Dados para Entrega</h2>
             
             <!-- ESCOLHA: RETIRAR OU ENTREGAR -->
             <div class="opcoes-entrega">
