@@ -1,0 +1,189 @@
+// ═══════════════════════════════════════════════════════════════
+// 🍫 EXEMPLO: COMO ADICIONAR SEUS PRODUTOS
+// ═══════════════════════════════════════════════════════════════
+//
+// COPIE E COLE este modelo no arquivo script.js
+// Substitua os valores de exemplo pelos seus produtos reais
+//
+// ═══════════════════════════════════════════════════════════════
+
+const produtos = {
+    
+    // ┌─────────────────────────────────────────────────────────┐
+    // │  FAMÍLIA 1: TRUFAS                                      │
+    // └─────────────────────────────────────────────────────────┘
+    "Trufas": [
+        {
+            id: 1,  // Número único para cada produto
+            nome: "Trufa de Chocolate Belga",  // Nome do produto
+            descricao: "Trufa cremosa feita com chocolate belga 70% cacau",  // Descrição
+            preco: 3.50,  // Preço (use PONTO, não vírgula!)
+            imagem: "trufa-belga.jpg"  // Nome do arquivo da foto
+        },
+        {
+            id: 2,
+            nome: "Trufa de Morango",
+            descricao: "Trufa recheada com ganache de morango fresco",
+            preco: 3.00,
+            imagem: "trufa-morango.jpg"
+        },
+        // Para adicionar mais trufas, copie e cole o modelo acima
+        // NÃO ESQUEÇA a vírgula no final!
+    ],
+    
+    // ┌─────────────────────────────────────────────────────────┐
+    // │  FAMÍLIA 2: BOMBONS                                     │
+    // └─────────────────────────────────────────────────────────┘
+    "Bombons": [
+        {
+            id: 3,
+            nome: "Bombom de Avelã",
+            descricao: "Bombom recheado com creme de avelã",
+            preco: 2.50,
+            imagem: "bombom-avela.jpg"
+        },
+        {
+            id: 4,
+            nome: "Bombom de Maracujá",
+            descricao: "Chocolate branco com ganache de maracujá",
+            preco: 2.50,
+            imagem: "bombom-maracuja.jpg"
+        },
+    ],
+    
+    // ┌─────────────────────────────────────────────────────────┐
+    // │  FAMÍLIA 3: BARRAS                                      │
+    // └─────────────────────────────────────────────────────────┘
+    "Barras de Chocolate": [
+        {
+            id: 5,
+            nome: "Barra 70% Cacau",
+            descricao: "Chocolate amargo premium com 70% de cacau",
+            preco: 15.00,
+            imagem: "barra-70.jpg"
+        },
+        {
+            id: 6,
+            nome: "Barra ao Leite",
+            descricao: "Chocolate ao leite cremoso e suave",
+            preco: 12.00,
+            imagem: "barra-leite.jpg"
+        },
+    ],
+    
+    // ┌─────────────────────────────────────────────────────────┐
+    // │  ADICIONE SUAS PRÓPRIAS FAMÍLIAS AQUI!                 │
+    // └─────────────────────────────────────────────────────────┘
+    
+    // Exemplo de nova família:
+    "Caixas Presente": [
+        {
+            id: 7,
+            nome: "Caixa Especial 500g",
+            descricao: "Caixa com chocolates sortidos premium",
+            preco: 50.00,
+            imagem: "caixa-especial.jpg"
+        },
+    ],
+    
+    // Mais um exemplo:
+    "Cookies": [
+        {
+            id: 8,
+            nome: "Cookie com Gotas de Chocolate",
+            descricao: "Cookie artesanal com gotas de chocolate belga",
+            preco: 5.00,
+            imagem: "cookie-gotas.jpg"
+        },
+    ],
+    
+};
+
+
+// ═══════════════════════════════════════════════════════════════
+// ⚠️ REGRAS IMPORTANTES
+// ═══════════════════════════════════════════════════════════════
+//
+// 1. IDs ÚNICOS
+//    Cada produto precisa ter um ID diferente
+//    Não repita números!
+//    ✓ Correto: id: 1, id: 2, id: 3...
+//    ✗ Errado: id: 1, id: 1, id: 1...
+//
+// 2. VÍRGULAS
+//    Coloque vírgula depois de cada produto
+//    EXCETO no último produto da lista
+//    ✓ Correto: { id: 1, ... },
+//    ✗ Errado: { id: 1, ... }
+//
+// 3. PREÇOS
+//    Use PONTO (.) e não VÍRGULA (,)
+//    ✓ Correto: preco: 3.50
+//    ✗ Errado: preco: 3,50
+//
+// 4. FOTOS
+//    Coloque as fotos na mesma pasta dos arquivos
+//    Use nomes simples sem espaços
+//    ✓ Correto: "trufa-belga.jpg"
+//    ✗ Errado: "Trufa de Chocolate Belga.jpg"
+//
+// ═══════════════════════════════════════════════════════════════
+
+
+// ═══════════════════════════════════════════════════════════════
+// 📝 MODELO EM BRANCO PARA COPIAR
+// ═══════════════════════════════════════════════════════════════
+
+/*
+
+COPIE ESTE MODELO PARA ADICIONAR UM NOVO PRODUTO:
+
+{
+    id: 999,
+    nome: "Nome do Produto",
+    descricao: "Descrição deliciosa do produto",
+    preco: 0.00,
+    imagem: "foto.jpg"
+},
+
+*/
+
+
+// ═══════════════════════════════════════════════════════════════
+// 🎯 PASSO A PASSO RÁPIDO
+// ═══════════════════════════════════════════════════════════════
+//
+// 1. Copie todo o código acima (desde "const produtos = {")
+// 2. Abra o arquivo script.js
+// 3. Procure a linha que diz "const produtos = {"
+// 4. Apague tudo desde essa linha até o fechamento "};"
+// 5. Cole o código que você copiou
+// 6. Troque pelos seus produtos
+// 7. Salve o arquivo
+// 8. Abra o index.html no navegador para testar
+//
+// ═══════════════════════════════════════════════════════════════
+
+
+// ═══════════════════════════════════════════════════════════════
+// ❓ PERGUNTAS FREQUENTES
+// ═══════════════════════════════════════════════════════════════
+//
+// P: Quantos produtos posso adicionar?
+// R: Quantos você quiser! Não tem limite.
+//
+// P: Posso ter famílias com um produto só?
+// R: Sim! Pode ter quantos produtos quiser em cada família.
+//
+// P: E se eu não tiver foto do produto?
+// R: Use uma foto temporária ou deixe:
+//    imagem: "https://via.placeholder.com/300x200"
+//
+// P: Posso mudar o nome das famílias?
+// R: Sim! Pode chamar como quiser:
+//    "Trufas Especiais", "Linha Premium", etc.
+//
+// P: Como remover uma família?
+// R: Basta apagar todo o bloco da família, incluindo as [ ]
+//
+// ═══════════════════════════════════════════════════════════════

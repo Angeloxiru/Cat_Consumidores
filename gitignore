@@ -1,0 +1,167 @@
+# ═══════════════════════════════════════════════════════════════
+# GITIGNORE - E-COMMERCE CHOCOLATERIA
+# ═══════════════════════════════════════════════════════════════
+# Este arquivo diz ao Git quais arquivos NÃO devem ser enviados
+# para o GitHub (como fotos pessoais, backups, etc.)
+# ═══════════════════════════════════════════════════════════════
+
+# ───────────────────────────────────────────────────────────────
+# SISTEMA OPERACIONAL
+# ───────────────────────────────────────────────────────────────
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+
+# Linux
+*~
+.directory
+
+# ───────────────────────────────────────────────────────────────
+# EDITORES DE CÓDIGO
+# ───────────────────────────────────────────────────────────────
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# ───────────────────────────────────────────────────────────────
+# ARQUIVOS TEMPORÁRIOS
+# ───────────────────────────────────────────────────────────────
+
+# Backups
+*.bak
+*.backup
+*~.backup
+backup/
+
+# Arquivos temporários
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Logs
+*.log
+logs/
+
+# ───────────────────────────────────────────────────────────────
+# FOTOS E IMAGENS (OPCIONAL)
+# ───────────────────────────────────────────────────────────────
+
+# Se suas fotos de produtos forem muito grandes ou privadas,
+# descomente as linhas abaixo:
+
+# *.jpg
+# *.jpeg
+# *.png
+# *.gif
+# *.webp
+# imagens/
+# fotos/
+
+# ⚠️ ATENÇÃO: Se descomentar acima, suas fotos NÃO irão para o GitHub!
+# Você precisará hospedá-las em outro lugar (Google Drive, Imgur, etc)
+
+# ───────────────────────────────────────────────────────────────
+# DADOS SENSÍVEIS
+# ───────────────────────────────────────────────────────────────
+
+# Arquivos de configuração com senhas ou dados sensíveis
+config-privado.js
+senhas.txt
+.env
+.env.local
+
+# Dados de clientes (se você criar um sistema de banco de dados futuramente)
+clientes.json
+pedidos.json
+database/
+
+# ───────────────────────────────────────────────────────────────
+# ARQUIVOS COMPACTADOS
+# ───────────────────────────────────────────────────────────────
+
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+# ───────────────────────────────────────────────────────────────
+# NODE MODULES (se você expandir o projeto futuramente)
+# ───────────────────────────────────────────────────────────────
+
+node_modules/
+package-lock.json
+yarn.lock
+
+# ───────────────────────────────────────────────────────────────
+# HOSPEDAGEM
+# ───────────────────────────────────────────────────────────────
+
+# Netlify
+.netlify/
+
+# Vercel
+.vercel/
+
+# ───────────────────────────────────────────────────────────────
+# OUTROS
+# ───────────────────────────────────────────────────────────────
+
+# Arquivos de teste pessoais
+teste.html
+teste.js
+teste.css
+*-teste.*
+
+# Rascunhos
+rascunho/
+draft/
+old/
+
+# ═══════════════════════════════════════════════════════════════
+# ARQUIVOS QUE SEMPRE DEVEM IR PARA O GITHUB
+# ═══════════════════════════════════════════════════════════════
+# 
+# ✅ index.html
+# ✅ estilos.css
+# ✅ script.js
+# ✅ README.md
+# ✅ LICENSE
+# ✅ .gitignore (este arquivo)
+# ✅ Arquivos de documentação (.txt)
+#
+# ═══════════════════════════════════════════════════════════════
+
+# ═══════════════════════════════════════════════════════════════
+# DICA PARA INICIANTES
+# ═══════════════════════════════════════════════════════════════
+#
+# Para saber quais arquivos serão enviados ao GitHub, use:
+# git status
+#
+# Para adicionar arquivos manualmente:
+# git add nome-do-arquivo.html
+#
+# Para adicionar todos os arquivos (exceto os do .gitignore):
+# git add .
+#
+# ═══════════════════════════════════════════════════════════════
