@@ -109,6 +109,8 @@ let familiaSelecionada = "";
 // Quando a página carregar, mostrar as famílias
 document.addEventListener('DOMContentLoaded', function() {
     mostrarFamilias();
+    inicializarScrollToTop();
+    inicializarBuscaEmTempoReal();
 });
 
 // ========================================
@@ -223,7 +225,7 @@ function diminuirQuantidade(produtoId) {
 function adicionarAoCarrinho(produtoId) {
     // Encontrar o produto
     let produtoEncontrado = null;
-    
+
     for (let familia in produtos) {
         const encontrado = produtos[familia].find(p => p.id === produtoId);
         if (encontrado) {
@@ -231,13 +233,13 @@ function adicionarAoCarrinho(produtoId) {
             break;
         }
     }
-    
+
     // Pegar a quantidade escolhida
     const quantidade = parseInt(document.getElementById(`qtd-${produtoId}`).textContent);
-    
+
     // Verificar se o produto já está no carrinho
     const itemExistente = carrinho.find(item => item.id === produtoId);
-    
+
     if (itemExistente) {
         // Se já existe, aumentar a quantidade
         itemExistente.quantidade += quantidade;
@@ -250,39 +252,45 @@ function adicionarAoCarrinho(produtoId) {
             quantidade: quantidade
         });
     }
-    
+
     // Resetar a quantidade para 1
     document.getElementById(`qtd-${produtoId}`).textContent = '1';
-    
+
     // Atualizar o carrinho fixo
     atualizarCarrinhoFixo();
-    
-    // Mostrar mensagem de sucesso (opcional)
-    alert('Produto adicionado ao carrinho!');
+
+    // Mostrar toast notification moderna
+    mostrarToast(`${produtoEncontrado.nome} adicionado ao carrinho!`, 'success');
 }
 
 function atualizarCarrinhoFixo() {
     const carrinhoFixo = document.getElementById('carrinho-fixo');
-    
+    const carrinhoBadge = document.getElementById('carrinho-badge');
+
     // Se o carrinho estiver vazio, esconder
     if (carrinho.length === 0) {
         carrinhoFixo.classList.add('escondido');
+        carrinhoBadge.classList.add('escondido');
         return;
     }
-    
+
     // Calcular total de itens e valor
     let totalItens = 0;
     let valorTotal = 0;
-    
+
     carrinho.forEach(item => {
         totalItens += item.quantidade;
         valorTotal += item.preco * item.quantidade;
     });
-    
+
     // Atualizar os valores
     document.getElementById('total-itens').textContent = `${totalItens} ${totalItens === 1 ? 'item' : 'itens'}`;
     document.getElementById('valor-total').textContent = `R$ ${valorTotal.toFixed(2)}`;
-    
+
+    // Atualizar badge contador
+    carrinhoBadge.textContent = totalItens;
+    carrinhoBadge.classList.remove('escondido');
+
     // Mostrar o carrinho
     carrinhoFixo.classList.remove('escondido');
 }
@@ -292,35 +300,44 @@ function atualizarCarrinhoFixo() {
 // ========================================
 
 function mostrarResumoPedido() {
+    // Verificar se há itens no carrinho
+    if (carrinho.length === 0) {
+        mostrarToast('Seu carrinho está vazio!', 'warning');
+        return;
+    }
+
     // Pegar o container de itens
     const container = document.getElementById('itens-resumo');
     container.innerHTML = '';
-    
+
     // Calcular o total
     let valorTotal = 0;
-    
+
     // Criar um item para cada produto do carrinho
-    carrinho.forEach(item => {
+    carrinho.forEach((item, index) => {
         const itemDiv = document.createElement('div');
         itemDiv.className = 'item-resumo';
-        
+
         const subtotal = item.preco * item.quantidade;
         valorTotal += subtotal;
-        
+
         itemDiv.innerHTML = `
             <div class="item-resumo-info">
                 <div class="item-resumo-nome">${item.nome}</div>
                 <div class="item-resumo-quantidade">Quantidade: ${item.quantidade} x R$ ${item.preco.toFixed(2)}</div>
             </div>
             <div class="item-resumo-preco">R$ ${subtotal.toFixed(2)}</div>
+            <button class="botao-remover-item" onclick="removerItemCarrinho(${index})" title="Remover item">
+                🗑️
+            </button>
         `;
-        
+
         container.appendChild(itemDiv);
     });
-    
+
     // Atualizar o total
     document.getElementById('total-resumo-valor').textContent = `R$ ${valorTotal.toFixed(2)}`;
-    
+
     // Mostrar o modal
     document.getElementById('modal-resumo').classList.remove('escondido');
 }
@@ -463,6 +480,174 @@ function enviarPedidoWhatsApp() {
     // Voltar para as famílias
     setTimeout(() => {
         mostrarFamilias();
-        alert('Pedido enviado! Você será redirecionado para o WhatsApp.');
+        mostrarToast('Pedido enviado com sucesso! 🎉', 'success');
     }, 500);
+}
+
+// ========================================
+// FUNÇÃO PARA REMOVER ITEM DO CARRINHO
+// ========================================
+
+function removerItemCarrinho(index) {
+    const itemRemovido = carrinho[index];
+    carrinho.splice(index, 1);
+
+    // Atualizar o carrinho fixo
+    atualizarCarrinhoFixo();
+
+    // Atualizar o resumo
+    mostrarResumoPedido();
+
+    // Mostrar notificação
+    mostrarToast(`${itemRemovido.nome} removido do carrinho`, 'success');
+
+    // Se o carrinho ficou vazio, fechar o modal
+    if (carrinho.length === 0) {
+        fecharModal();
+    }
+}
+
+// ========================================
+// FUNÇÕES DE TOAST NOTIFICATION
+// ========================================
+
+function mostrarToast(mensagem, tipo = 'info') {
+    const container = document.getElementById('toast-container');
+
+    // Criar o elemento toast
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${tipo}`;
+
+    // Definir ícone baseado no tipo
+    let icone = '💬';
+    if (tipo === 'success') icone = '✅';
+    else if (tipo === 'error') icone = '❌';
+    else if (tipo === 'warning') icone = '⚠️';
+
+    toast.innerHTML = `
+        <span class="toast-icon">${icone}</span>
+        <span class="toast-message">${mensagem}</span>
+    `;
+
+    // Adicionar ao container
+    container.appendChild(toast);
+
+    // Remover após 3 segundos
+    setTimeout(() => {
+        toast.classList.add('fade-out');
+        setTimeout(() => {
+            container.removeChild(toast);
+        }, 300);
+    }, 3000);
+}
+
+// ========================================
+// FUNÇÕES DE BUSCA DE PRODUTOS
+// ========================================
+
+function buscarProdutos() {
+    const termo = document.getElementById('busca-produtos').value.toLowerCase().trim();
+
+    if (!termo) {
+        mostrarToast('Digite algo para buscar', 'warning');
+        return;
+    }
+
+    // Buscar produtos que contenham o termo
+    let produtosEncontrados = [];
+
+    for (let familia in produtos) {
+        produtos[familia].forEach(produto => {
+            if (produto.nome.toLowerCase().includes(termo) ||
+                produto.descricao.toLowerCase().includes(termo)) {
+                produtosEncontrados.push({ ...produto, familia });
+            }
+        });
+    }
+
+    if (produtosEncontrados.length === 0) {
+        mostrarToast('Nenhum produto encontrado', 'warning');
+        return;
+    }
+
+    // Mostrar resultados
+    mostrarResultadosBusca(produtosEncontrados, termo);
+}
+
+function mostrarResultadosBusca(produtos, termo) {
+    // Atualizar o título
+    document.getElementById('titulo-familia').textContent = `Resultados para "${termo}"`;
+
+    // Pegar o container de produtos
+    const container = document.querySelector('.produtos-lista');
+    container.innerHTML = '';
+
+    // Para cada produto encontrado, criar um card
+    produtos.forEach(produto => {
+        const produtoDiv = document.createElement('div');
+        produtoDiv.className = 'produto-card fade-in-element';
+
+        produtoDiv.innerHTML = `
+            <img src="${produto.imagem}" alt="${produto.nome}" class="produto-imagem" loading="lazy">
+            <div class="produto-info">
+                <h3 class="produto-nome">${produto.nome}</h3>
+                <p class="produto-descricao">${produto.descricao}</p>
+                <p class="produto-preco">R$ ${produto.preco.toFixed(2)}</p>
+                <div class="produto-controles">
+                    <div class="quantidade-controle">
+                        <button class="botao-quantidade" onclick="diminuirQuantidade(${produto.id})">-</button>
+                        <span class="quantidade-valor" id="qtd-${produto.id}">1</span>
+                        <button class="botao-quantidade" onclick="aumentarQuantidade(${produto.id})">+</button>
+                    </div>
+                    <button class="botao-adicionar" onclick="adicionarAoCarrinho(${produto.id})">
+                        Adicionar
+                    </button>
+                </div>
+            </div>
+        `;
+
+        container.appendChild(produtoDiv);
+    });
+
+    // Esconder famílias e mostrar produtos
+    document.getElementById('lista-familias').classList.add('escondido');
+    document.getElementById('lista-produtos').classList.remove('escondido');
+
+    // Mostrar notificação
+    mostrarToast(`${produtos.length} produto(s) encontrado(s)`, 'success');
+}
+
+function inicializarBuscaEmTempoReal() {
+    const inputBusca = document.getElementById('busca-produtos');
+
+    // Buscar ao pressionar Enter
+    inputBusca.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            buscarProdutos();
+        }
+    });
+}
+
+// ========================================
+// FUNÇÕES DE SCROLL TO TOP
+// ========================================
+
+function scrollToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+function inicializarScrollToTop() {
+    const botao = document.getElementById('scroll-top');
+
+    // Mostrar/esconder botão baseado no scroll
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+            botao.classList.remove('escondido');
+        } else {
+            botao.classList.add('escondido');
+        }
+    });
 }

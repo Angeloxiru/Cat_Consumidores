@@ -43,6 +43,9 @@ body {
     padding: 30px 0;
     text-align: center;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 999;
 }
 
 .cabecalho h1 {
@@ -50,12 +53,57 @@ body {
     margin-bottom: 10px;
     font-weight: 300;
     letter-spacing: 1px;
+    animation: fadeInDown 0.6s ease-out;
 }
 
 .slogan {
     color: var(--dourado-claro);
     font-size: 1.1rem;
     font-weight: 300;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Barra de Busca */
+.busca-container {
+    max-width: 500px;
+    margin: 20px auto 0;
+    display: flex;
+    gap: 10px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.busca-input {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--texto-escuro);
+    transition: all 0.3s ease;
+}
+
+.busca-input:focus {
+    outline: none;
+    background: var(--branco);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+    transform: translateY(-2px);
+}
+
+.busca-botao {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background: var(--dourado);
+    color: var(--azul-escuro);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.busca-botao:hover {
+    background: var(--dourado-claro);
+    transform: scale(1.1) rotate(15deg);
 }
 
 /* ========================================
@@ -484,6 +532,278 @@ body {
 }
 
 /* ========================================
+   TOAST NOTIFICATIONS
+   ======================================== */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.toast {
+    background: var(--branco);
+    color: var(--texto-escuro);
+    padding: 16px 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 300px;
+    max-width: 400px;
+    animation: slideInRight 0.3s ease-out;
+    pointer-events: auto;
+    border-left: 4px solid var(--dourado);
+}
+
+.toast.toast-success {
+    border-left-color: #10B981;
+}
+
+.toast.toast-error {
+    border-left-color: #EF4444;
+}
+
+.toast.toast-warning {
+    border-left-color: #F59E0B;
+}
+
+.toast-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.toast-message {
+    flex: 1;
+    font-size: 0.95rem;
+}
+
+.toast.fade-out {
+    animation: slideOutRight 0.3s ease-out forwards;
+}
+
+/* ========================================
+   SCROLL TO TOP BUTTON
+   ======================================== */
+.scroll-top {
+    position: fixed;
+    bottom: 100px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: var(--dourado);
+    color: var(--azul-escuro);
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    z-index: 998;
+    animation: fadeInUp 0.3s ease-out;
+}
+
+.scroll-top:hover {
+    background: var(--azul-peacoat);
+    color: var(--branco);
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.scroll-top:active {
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   CARRINHO BADGE
+   ======================================== */
+.carrinho-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #EF4444;
+    color: var(--branco);
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    animation: bounceIn 0.5s ease-out;
+}
+
+.botao-fechar-pedido {
+    position: relative;
+}
+
+/* ========================================
+   BOTÃO FECHAR MODAL (X)
+   ======================================== */
+.modal-fechar {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--texto-escuro);
+    cursor: pointer;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.modal-fechar:hover {
+    background: var(--cinza-claro);
+    color: #EF4444;
+    transform: rotate(90deg);
+}
+
+/* ========================================
+   BOTÃO REMOVER ITEM DO CARRINHO
+   ======================================== */
+.botao-remover-item {
+    background: transparent;
+    border: none;
+    color: #EF4444;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.botao-remover-item:hover {
+    background: #FEE2E2;
+    transform: scale(1.1);
+}
+
+/* ========================================
+   VALIDAÇÃO DE FORMULÁRIOS
+   ======================================== */
+.campo-form input:invalid:not(:placeholder-shown),
+.campo-form textarea:invalid:not(:placeholder-shown) {
+    border-color: #EF4444;
+}
+
+.campo-form input:valid:not(:placeholder-shown),
+.campo-form textarea:valid:not(:placeholder-shown) {
+    border-color: #10B981;
+}
+
+.campo-form input:focus:invalid,
+.campo-form textarea:focus:invalid {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.campo-form input:focus:valid,
+.campo-form textarea:focus:valid {
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+/* ========================================
+   ANIMAÇÕES
+   ======================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Animação suave para elementos que aparecem */
+.fade-in-element {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+/* ========================================
    UTILITÁRIOS
    ======================================== */
 .escondido {
@@ -498,6 +818,15 @@ body {
         font-size: 1.8rem;
     }
 
+    .busca-container {
+        margin: 15px 10px 0;
+    }
+
+    .busca-input {
+        font-size: 0.9rem;
+        padding: 10px 15px;
+    }
+
     .produtos-lista {
         grid-template-columns: 1fr;
     }
@@ -505,6 +834,7 @@ body {
     .carrinho-fixo {
         flex-direction: column;
         gap: 15px;
+        padding: 15px;
     }
 
     .carrinho-info {
@@ -523,5 +853,30 @@ body {
 
     .modal-conteudo {
         padding: 20px;
+        margin: 10px;
+    }
+
+    .toast-container {
+        right: 10px;
+        left: 10px;
+    }
+
+    .toast {
+        min-width: auto;
+        width: 100%;
+    }
+
+    .scroll-top {
+        bottom: 90px;
+        right: 15px;
+        width: 45px;
+        height: 45px;
+    }
+}
+
+/* Tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .produtos-lista {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
